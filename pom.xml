@@ -42,8 +42,25 @@
 
     <plugins>
       <plugin>
+        <!-- as in mmbase/mmbase's maven-base, when this was a module of mmbase/mmbase -->
+        <artifactId>maven-war-plugin</artifactId>
+        <configuration>
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+          <archiveClasses>true</archiveClasses>
+          <attachClasses>true</attachClasses>
+        </configuration>
+      </plugin>
+      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-assembly-plugin</artifactId>
+        <dependencies>
+          <dependency>
+            <!-- provides assemblies/examples-assembly.xml (unchanged since 1.9.7) -->
+            <groupId>org.mmbase.maven</groupId>
+            <artifactId>assembly-descriptors</artifactId>
+            <version>1.9.7</version>
+          </dependency>
+        </dependencies>
         <executions>
           <execution>
             <id>make-assembly</id>
@@ -52,9 +69,9 @@
               <goal>single</goal>
             </goals>
             <configuration>
-              <descriptors>
-                <descriptor>assemblies/examples-assembly.xml</descriptor>
-              </descriptors>
+              <descriptorRefs>
+                <descriptorRef>examples-assembly</descriptorRef>
+              </descriptorRefs>
             </configuration>
           </execution>
         </executions>
@@ -74,7 +91,7 @@
             <transformationSet>
               <outputDir>${basedir}/target/generated/src/main/resources/META-INF</outputDir>
               <dir>${basedir}/src/main/xml/</dir>
-              <stylesheet>${basedir}/../share/xslt/xml2tld.xslt</stylesheet>
+              <stylesheet>${basedir}/src/main/xslt/xml2tld.xslt</stylesheet>
               <parameters>
                 <parameter><name>version</name><value>2.0</value></parameter>
                 <parameter><name>uri</name><value>http://www.mmbase.org/mmbase-taglib-2.0</value></parameter>
@@ -92,7 +109,7 @@
               -->
               <outputDir>${basedir}/target/generated_full/src/main/resources/META-INF</outputDir>
               <dir>${basedir}/src/main/xml/</dir>
-              <stylesheet>${basedir}/../share/xslt/xml2tld.xslt</stylesheet>
+              <stylesheet>${basedir}/src/main/xslt/xml2tld.xslt</stylesheet>
               <parameters>
                 <parameter><name>version</name><value>2.0</value></parameter>
                 <parameter><name>uri</name><value>http://www.mmbase.org/mmbase-taglib-2.0</value></parameter>
@@ -108,7 +125,7 @@
             <transformationSet>
               <outputDir>${basedir}/target/generated/src/main/resources/META-INF</outputDir>
               <dir>${basedir}/src/main/xml/</dir>
-              <stylesheet>${basedir}/../share/xslt/xml2tld.xslt</stylesheet>
+              <stylesheet>${basedir}/src/main/xslt/xml2tld.xslt</stylesheet>
               <includes><include>mmbase-taglib.xml</include></includes>
               <fileMappers>
                 <fileMapper implementation="org.codehaus.plexus.components.io.filemappers.MergeFileMapper">
@@ -120,7 +137,7 @@
             <transformationSet>
               <outputDir>${basedir}/target/generated-tlddoc</outputDir>
               <dir>${basedir}/src/main/xml/</dir>
-              <stylesheet>${basedir}/../share/xslt/xml2html.xslt</stylesheet>
+              <stylesheet>${basedir}/src/main/xslt/xml2html.xslt</stylesheet>
               <includes>
                 <include>mmbase-taglib.xml</include>
               </includes>
@@ -154,6 +171,7 @@
           <dependency>
             <groupId>org.mmbase</groupId>
             <artifactId>mmbase-rmmci</artifactId>
+            <version>2.0-SNAPSHOT</version>
             <classifier>client</classifier>
           </dependency>
           <dependency>
@@ -164,6 +182,7 @@
           <dependency>
             <groupId>org.mmbase</groupId>
             <artifactId>mmbase-bridge</artifactId>
+            <version>2.0-SNAPSHOT</version>
           </dependency>
         </dependencies>
       </plugin>
@@ -199,6 +218,32 @@
     </dependencies>
   </dependencyManagement>
   <dependencies>
+    <!-- these came from mmbase-application-parent, when this was a module of mmbase/mmbase -->
+    <dependency>
+      <groupId>org.mmbase</groupId>
+      <artifactId>mmbase-bridge</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mmbase</groupId>
+      <artifactId>mmbase-utils</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet.jsp</groupId>
+      <artifactId>jsp-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>servlet-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>jstl</artifactId>
+      <scope>provided</scope>
+    </dependency>
 
     <dependency>
       <groupId>org.mmbase</groupId>
