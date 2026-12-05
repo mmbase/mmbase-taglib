@@ -114,16 +114,9 @@ public class FormatterTag extends CloudReferrerTag implements ParamHandler {
         log.debug("Init of FormatterTag.");
 
         try {
-            javax.xml.parsers.DocumentBuilderFactory dfactory = javax.xml.parsers.DocumentBuilderFactory.newInstance();
-            try {
-                dfactory.setXIncludeAware(true);
-            } catch (UnsupportedOperationException uoe) {
-                log.warn("DocumentBuilderFactory implementation does not support xinclude: " + dfactory.getClass() + ": " + uoe.getMessage());
-            }
-            dfactory.setNamespaceAware(false);
-            documentBuilder = dfactory.newDocumentBuilder();
-            dfactory.setNamespaceAware(true);
-            documentBuilderNS = dfactory.newDocumentBuilder();
+            // not DocumentBuilderFactory.newInstance() for every tag instance: that searches all jars
+            documentBuilder = org.mmbase.util.xml.DocumentReader.newDocumentBuilder(false, false, false);
+            documentBuilderNS = org.mmbase.util.xml.DocumentReader.newDocumentBuilder(false, false, true);
             org.xml.sax.ErrorHandler    handler = new org.mmbase.util.xml.ErrorHandler(true,
                                                                                        org.mmbase.util.xml.ErrorHandler.FATAL_ERROR);
             org.xml.sax.EntityResolver resolver = new org.mmbase.util.xml.EntityResolver();
@@ -513,7 +506,7 @@ public class FormatterTag extends CloudReferrerTag implements ParamHandler {
 
     /**
      * Base function for XSL conversions, which this Tag does.
-     *
+     * <p>
      * It returns a String, even if it goes wrong, in which case the string contains the error
      * message.
      * @param xsl A Source (representing the XSLT).
@@ -602,7 +595,7 @@ public class FormatterTag extends CloudReferrerTag implements ParamHandler {
     	this.props = properties;
     }
     /**
-     * @see   xslTransform
+     * @see   #xslTransform(Document, String)
      * @param xsl A name of an XSLT file.
      */
     private String xslTransform(Document doc, String xsl) throws JspTagException {
